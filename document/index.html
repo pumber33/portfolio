@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вёрстка сложного документа — Сергей Быстров</title>
-  <meta name="description" content="Учебный проект Сергея Быстрова: исправление ошибок и опечаток в договоре и макет веб-страницы с его текстом.">
+  <meta name="description" content="Учебная работа Сергея Быстрова: найти и исправить ошибки и опечатки в договоре, затем разработать макет веб-страницы.">
   <link rel="canonical" href="https://sbystrovdesign.ru/document/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
@@ -26,7 +26,7 @@
     .case {
       width: min(910px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 60px 0 80px;
+      padding: 60px 0 0;
     }
 
     .back-link {
@@ -71,14 +71,79 @@
     .document-stage { width: 100%; margin-top: 24px; background: #393EED; }
     .document-sheet { width: 100%; max-width: 1000px; margin: 0 auto; cursor: zoom-in; }
     .document-sheet img { display: block; width: 100%; height: auto; margin: 0; }
-    .case-footer { margin-top: 48px; }
+    /* Подвал повторяет подвал основной страницы. */
+    .case-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 120px;
+      padding-bottom: 60px;
+    }
+    .footer-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .footer-info p { margin: 0; font-size: 16px; line-height: 1.1; }
+    .footer-contacts { display: flex; gap: 24px; flex-shrink: 0; }
+    .footer-contacts a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 80px;
+      height: 48px;
+      background: #fff;
+      transition: background-color .15s ease, transform .12s ease;
+    }
+    .footer-contacts img { display: block; max-width: 100%; max-height: 100%; mix-blend-mode: multiply; }
+    .footer-contacts a:hover, .footer-contacts a:focus-visible { background: #EC3F39; }
+    .footer-contacts a:active { transform: translate(2px, 2px); }
 
-    /* Полноэкранный просмотр документа. */
+    /* Плавающая кнопка «Наверх»: показываем только после остановки прокрутки. */
+    .back-to-top {
+      position: fixed;
+      z-index: 10;
+      right: max(20px, calc((100vw - 910px) / 2));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 60px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      background: #fff;
+      color: #000;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .16s ease, transform .16s ease, visibility .16s, background-color .15s;
+    }
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    /* Когда подвал виден, кнопка не перекрывает контакты. */
+    .back-to-top.above-footer { bottom: 130px; }
+    .back-to-top:hover, .back-to-top:focus-visible { background: #EC3F39; }
+    .back-to-top:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .back-to-top:active { transform: translate(2px, 2px); }
+    .back-to-top-icon {
+      display: block;
+      width: 12px;
+      height: 21px;
+      background: currentColor;
+      -webkit-mask: url('../assets/images/arrow-small.svg') center / contain no-repeat;
+      mask: url('../assets/images/arrow-small.svg') center / contain no-repeat;
+      transform: rotate(-90deg);
+    }
+
+    /* Модальный просмотр поверх затемнённой страницы. */
     .document-dialog {
       position: fixed;
       inset: 0;
       display: none;
-      flex-direction: column;
       width: 100vw;
       max-width: none;
       height: 100vh;
@@ -87,64 +152,100 @@
       margin: 0;
       padding: 0;
       border: 0;
-      background: #393EED; /* Прозрачные уголки изображения больше не белые. */
+      background: rgba(0, 0, 0, .85);
       color: #fff;
       overflow: hidden;
     }
-    .document-dialog[open] { display: flex; }
+    .document-dialog[open] { display: block; }
     .document-dialog::backdrop { background: rgba(0, 0, 0, .85); }
-    .dialog-toolbar {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      justify-content: flex-end;
-      min-height: 54px;
-      padding: 4px 16px;
-      padding-top: max(4px, env(safe-area-inset-top));
-      background: #393EED;
-    }
     .dialog-close {
-      display: inline-flex;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 2;
+      display: flex;
       align-items: center;
       justify-content: center;
       width: 44px;
       height: 44px;
       padding: 0;
-      border: 1px solid rgba(255,255,255,.7);
-      background: transparent;
+      border: 0;
+      background: rgba(0, 0, 0, .36);
       color: #fff;
-      font: 400 34px/1 sans-serif;
+      font: 400 40px/1 sans-serif;
       cursor: pointer;
     }
-    .dialog-close:hover { background: #EC3F39; border-color: #EC3F39; }
-
+    .dialog-close:hover { background: #EC3F39; }
     .dialog-scroller {
-      flex: 1 1 auto;
-      min-height: 0;
       width: 100%;
+      height: 100%;
       overflow: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-x pan-y; /* Один палец — прокрутка, два — масштабирование JS. */
-      background: #393EED;
+      touch-action: pan-x pan-y;
+      background: transparent;
+    }
+    /* Центрируем документ, когда он уже окна; широкому документу даём прокрутку. */
+    #dialog-sheet-slot {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      width: max-content;
+      min-width: 100%;
+      min-height: 100%;
     }
     .document-dialog .document-sheet {
+      flex: 0 0 auto;
       max-width: none;
-      margin-inline: auto;
+      margin: 0;
       cursor: grab;
     }
 
     @media (max-width: 700px) {
-      .case { padding: 24px 0 40px; }
+      .case { padding: 24px 0 0; }
       .back-link { width: auto; min-height: 40px; padding: 6px 16px; gap: 10px; font-size: 20px; }
       .back-link::before { width: 8px; height: 14px; }
       h1 { margin: 44px 0 12px; font-size: clamp(29px, 6vw, 42px); line-height: 1.12; }
       .intro { font-size: clamp(14px, 3.8vw, 18px); }
       .document-stage { margin-top: 16px; }
-      .case-footer { margin-top: 32px; }
+      .case-footer { margin-top: 40px; padding-bottom: 20px; }
+      .footer-info p { font-size: 12px; }
+      .footer-contacts { gap: 16px; }
+      .footer-contacts a { width: 60px; height: 36px; }
+      .back-to-top { right: 20px; width: 60px; height: 36px; }
+      .back-to-top.above-footer { bottom: 80px; }
+      .back-to-top-icon { width: 8px; height: 14px; }
     }
 
-    @media (prefers-reduced-motion: reduce) { .back-link { transition: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .back-link, .footer-contacts a, .back-to-top { transition: none; }
+    }
+    
+/* Крестик в попапе договора */
+
+.dialog-close {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+
+  background: #fff url("../assets/images/cross.svg")
+    center / 48px 48px no-repeat;
+
+  background-blend-mode: multiply;
+
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+
+  transition: background-color .15s ease;
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+  background-color: #EC3F39;
+}
+
   </style>
 </head>
 <body>
@@ -152,7 +253,7 @@
     <header class="case-header">
       <a class="back-link" href="/#projects">В портфолио</a>
       <h1>Вёрстка сложного документа</h1>
-      <p class="intro">Задача: найти и исправить ошибки и опечатки в договоре и разработать макет веб-страницы с его текстом.</p>
+      <p class="intro">Задача: найти и исправить ошибки и опечатки в договоре, затем разработать макет веб-страницы с его текстом.</p>
     </header>
 
     <main class="document-stage" id="document-stage" aria-label="Макет договора">
@@ -170,14 +271,29 @@
     </main>
 
     <footer class="case-footer">
-      <a class="back-link" href="/#projects">В портфолио</a>
+      <div class="footer-info">
+        <p>Сергей Быстров, дизайнер</p>
+        <p>г. Владимир, 2026 г.</p>
+      </div>
+      <div class="footer-contacts">
+        <a href="mailto:sergey.bystrov.87@yandex.ru" target="_blank"
+           rel="noopener noreferrer" aria-label="Написать на почту">
+          <img src="../assets/images/icon-mail.svg" alt="">
+        </a>
+        <a href="https://t.me/uglypumba" target="_blank"
+           rel="noopener noreferrer" aria-label="Телеграм">
+          <img src="../assets/images/icon-tg.svg" alt="">
+        </a>
+      </div>
     </footer>
   </div>
 
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх" title="Наверх">
+    <span class="back-to-top-icon" aria-hidden="true"></span>
+  </button>
+
   <dialog class="document-dialog" id="document-dialog" aria-label="Увеличенный просмотр договора">
-    <div class="dialog-toolbar">
-      <button class="dialog-close" id="dialog-close" type="button" aria-label="Закрыть просмотр">×</button>
-    </div>
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Закрыть просмотр">×</button>
     <div class="dialog-scroller" id="dialog-scroller" tabindex="0">
       <div id="dialog-sheet-slot"></div>
     </div>
@@ -190,6 +306,36 @@
     const scroller = document.getElementById('dialog-scroller');
     const dialogSlot = document.getElementById('dialog-sheet-slot');
     const closeButton = document.getElementById('dialog-close');
+    const backToTop = document.getElementById('back-to-top');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let idleScrollTimer;
+
+    function hideBackToTop() {
+      backToTop.classList.remove('is-visible');
+    }
+
+    function showBackToTopAfterPause() {
+      const footer = document.querySelector('.case-footer');
+      if (footer) {
+        const rect = footer.getBoundingClientRect();
+        backToTop.classList.toggle('above-footer', rect.top < window.innerHeight && rect.bottom > 0);
+      }
+      hideBackToTop();
+      clearTimeout(idleScrollTimer);
+      if (window.scrollY > 300 && !dialog.open) {
+        idleScrollTimer = setTimeout(() => {
+          if (window.scrollY > 300 && !dialog.open) backToTop.classList.add('is-visible');
+        }, 550);
+      }
+    }
+
+    window.addEventListener('scroll', showBackToTopAfterPause, { passive: true });
+    window.addEventListener('load', showBackToTopAfterPause, { once: true });
+    backToTop.addEventListener('click', () => {
+      hideBackToTop();
+      clearTimeout(idleScrollTimer);
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    });
 
     const documentWidth = 1000;
     let sheetWidth = documentWidth;
@@ -212,6 +358,8 @@
       const pointY = ((event.clientY ?? (rect.top + 200)) - rect.top) * documentWidth / rect.width;
 
       previousScrollY = window.scrollY;
+      hideBackToTop();
+      clearTimeout(idleScrollTimer);
       stage.style.height = `${sheet.offsetHeight}px`;
       dialogSlot.appendChild(sheet);
       dialog.showModal();
@@ -235,6 +383,7 @@
       pinch = null;
       window.scrollTo({ top: previousScrollY, behavior: 'instant' });
       sheet.focus({ preventScroll: true });
+      showBackToTopAfterPause();
     }
 
     sheet.addEventListener('click', openDocument);
@@ -245,9 +394,19 @@
       }
     });
     closeButton.addEventListener('click', () => dialog.close());
+    // Клик по затемнённому полю вокруг документа закрывает просмотр.
+    dialog.addEventListener('click', event => {
+      if (!dialog.open) return;
+      if (!sheet.contains(event.target) && !closeButton.contains(event.target)) {
+        dialog.close();
+      }
+    });
     dialog.addEventListener('close', restoreDocument);
 
-    // Масштабирование двумя пальцами внутри попапа.
+    // На сенсорном экране: два пальца меняют масштаб от 30% до 300%.
+    // Один палец прокручивает документ стандартными средствами браузера.
+    const MIN_WIDTH = documentWidth * .3;
+    const MAX_WIDTH = documentWidth * 3;
     const midpoint = touches => ({
       x: (touches[0].clientX + touches[1].clientX) / 2,
       y: (touches[0].clientY + touches[1].clientY) / 2
@@ -259,13 +418,14 @@
 
     scroller.addEventListener('touchstart', event => {
       if (event.touches.length !== 2) { pinch = null; return; }
-      const rect = scroller.getBoundingClientRect();
       const mid = midpoint(event.touches);
+      const rect = sheet.getBoundingClientRect();
       pinch = {
-        distance: distance(event.touches),
+        distance: Math.max(distance(event.touches), 1),
         width: sheetWidth,
-        anchorX: (scroller.scrollLeft + mid.x - rect.left) / sheetWidth,
-        anchorY: (scroller.scrollTop + mid.y - rect.top) / sheetWidth
+        // Точка документа, над которой находятся пальцы.
+        anchorX: (mid.x - rect.left) / sheetWidth,
+        anchorY: (mid.y - rect.top) / sheetWidth
       };
     }, { passive: true });
 
@@ -273,17 +433,21 @@
       if (!pinch || event.touches.length !== 2) return;
       event.preventDefault();
       const mid = midpoint(event.touches);
-      const rect = scroller.getBoundingClientRect();
-      const nextWidth = Math.max(documentWidth, Math.min(documentWidth * 3, pinch.width * distance(event.touches) / pinch.distance));
+      const nextWidth = Math.max(MIN_WIDTH, Math.min(
+        MAX_WIDTH, pinch.width * distance(event.touches) / pinch.distance
+      ));
       setSheetWidth(nextWidth);
-      scroller.scrollLeft = pinch.anchorX * nextWidth - (mid.x - rect.left);
-      scroller.scrollTop = pinch.anchorY * nextWidth - (mid.y - rect.top);
+      const rect = sheet.getBoundingClientRect();
+      // Сохраняем выбранную пальцами точку на том же месте экрана.
+      scroller.scrollLeft += rect.left + pinch.anchorX * nextWidth - mid.x;
+      scroller.scrollTop += rect.top + pinch.anchorY * nextWidth - mid.y;
     }, { passive: false });
 
     scroller.addEventListener('touchend', event => {
       if (event.touches.length < 2) pinch = null;
     }, { passive: true });
     scroller.addEventListener('touchcancel', () => { pinch = null; }, { passive: true });
+
   </script>
 </body>
 </html>
