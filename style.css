@@ -675,3 +675,36 @@ h1, h2, p { margin: 0; }
   background-color: #EC3F39;
 }
 
+
+
+    
+  
+/* =========================================
+   КТО СТУДЕНТ — ПОДПИСИ НА ВСЕХ ЭКРАНАХ
+   ========================================= */
+
+/* Справа снизу, как в мобильной версии. */
+.projects > .project-student .student-cover span,
+.projects > .project-student .student-cover.align-left span,
+.projects > .project-student .student-cover.align-right span {
+  left: auto;
+  right: 10px;
+  bottom: 5px;
+  padding: 0 2px;
+  color: #000;
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Фон каждой подписи — как на соответствующей обложке. */
+.project-student .cover-shuplyak span  { background-color: #BDD92F; }
+.project-student .cover-panfilova span { background-color: #6A52A0; }
+.project-student .cover-sichkar span   { background-color: #DB57A0; }
+.project-student .cover-kostareva span { background-color: #0493CB; }
+.project-student .cover-matveeva span  { background-color: #EF1C47; }
+.project-student .cover-anatsko span   { background-color: #FE6F94; }
+
+
