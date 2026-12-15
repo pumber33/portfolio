@@ -638,3 +638,15 @@ h1, h2, p { margin: 0; }
     object-position: center;
   }
 }
+
+/* Договор — фон мобильной карточки */
+
+@media (max-width: 767px), (pointer: coarse) {
+
+  .projects > .project-document.flip-card {
+    background-color: #EAD58D;
+    color: #141414;
+  }
+
+}
+
