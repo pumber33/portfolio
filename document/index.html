@@ -100,12 +100,13 @@
     .back-to-top {
       position: fixed;
       z-index: 10;
-      right: max(20px, calc((100vw - 910px) / 2));
+      /* На широком десктопе кнопка в синем поле справа от договора. */
+      right: 16px;
       bottom: max(20px, env(safe-area-inset-bottom));
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 60px;
+      width: 80px;
       height: 48px;
       padding: 0;
       border: 0;
@@ -129,14 +130,21 @@
     .back-to-top:hover, .back-to-top:focus-visible { background: #EC3F39; }
     .back-to-top:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .back-to-top:active { transform: translate(2px, 2px); }
+    /* Та же пиксельная стрелка, что в карточках, но уже повёрнутая в SVG.
+       Без CSS-поворота: чёрный не бледнеет из-за сглаживания. */
     .back-to-top-icon {
       display: block;
-      width: 12px;
-      height: 21px;
-      background: currentColor;
-      -webkit-mask: url('../assets/images/arrow-small.svg') center / contain no-repeat;
-      mask: url('../assets/images/arrow-small.svg') center / contain no-repeat;
-      transform: rotate(-90deg);
+      flex: 0 0 auto;
+      width: 21px;
+      height: 12px;
+      fill: #000;
+    }
+
+    /* 910 px — ширина договора, 80 px — кнопка, 16 px — зазор. */
+    @media (min-width: 1140px) {
+      .back-to-top {
+        right: calc((100vw - 910px) / 2 - 96px);
+      }
     }
 
     /* Модальный просмотр поверх затемнённой страницы. */
@@ -152,7 +160,9 @@
       margin: 0;
       padding: 0;
       border: 0;
-      background: rgba(0, 0, 0, .85);
+      /* Затемнение делаем только через ::backdrop.
+         Два полупрозрачных чёрных слоя раньше давали почти сплошной фон. */
+      background: transparent;
       color: #fff;
       overflow: hidden;
     }
@@ -166,16 +176,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       padding: 0;
       border: 0;
-      background: rgba(0, 0, 0, .36);
-      color: #fff;
-      font: 400 40px/1 sans-serif;
+      background: #fff url('../assets/images/cross.svg') center / 48px 48px no-repeat;
+      background-blend-mode: multiply;
+      color: #000;
+      font-size: 0;
+      line-height: 0;
       cursor: pointer;
     }
-    .dialog-close:hover { background: #EC3F39; }
+    .dialog-close:hover, .dialog-close:focus-visible { background-color: #EC3F39; }
     .dialog-scroller {
       width: 100%;
       height: 100%;
@@ -212,40 +224,15 @@
       .footer-info p { font-size: 12px; }
       .footer-contacts { gap: 16px; }
       .footer-contacts a { width: 60px; height: 36px; }
-      .back-to-top { right: 20px; width: 60px; height: 36px; }
+      /* У телефона нет места сбоку от узкой колонки: крепим к краю экрана. */
+      .back-to-top { right: 8px; width: 60px; height: 36px; }
       .back-to-top.above-footer { bottom: 80px; }
-      .back-to-top-icon { width: 8px; height: 14px; }
+      .back-to-top-icon { width: 21px; height: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .back-link, .footer-contacts a, .back-to-top { transition: none; }
     }
-    
-/* Крестик в попапе договора */
-
-.dialog-close {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-
-  background: #fff url("../assets/images/cross.svg")
-    center / 48px 48px no-repeat;
-
-  background-blend-mode: multiply;
-
-  font-size: 0;
-  line-height: 0;
-  cursor: pointer;
-
-  transition: background-color .15s ease;
-}
-
-.dialog-close:hover,
-.dialog-close:focus-visible {
-  background-color: #EC3F39;
-}
-
   </style>
 </head>
 <body>
@@ -289,7 +276,15 @@
   </div>
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх" title="Наверх">
-    <span class="back-to-top-icon" aria-hidden="true"></span>
+    <svg class="back-to-top-icon" viewBox="0 0 21 12" aria-hidden="true" focusable="false">
+      <rect x="0" y="9" width="3" height="3"/>
+      <rect x="3" y="6" width="3" height="3"/>
+      <rect x="6" y="3" width="3" height="3"/>
+      <rect x="9" y="0" width="3" height="3"/>
+      <rect x="12" y="3" width="3" height="3"/>
+      <rect x="15" y="6" width="3" height="3"/>
+      <rect x="18" y="9" width="3" height="3"/>
+    </svg>
   </button>
 
   <dialog class="document-dialog" id="document-dialog" aria-label="Увеличенный просмотр договора">
