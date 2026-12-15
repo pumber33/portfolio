@@ -650,3 +650,28 @@ h1, h2, p { margin: 0; }
 
 }
 
+/* Крестик в попапах главной страницы */
+
+.lightbox-close {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+
+  background: #fff url("assets/images/cross.svg")
+    center / 48px 48px no-repeat;
+
+  background-blend-mode: multiply;
+
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+
+  transition: background-color .15s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background-color: #EC3F39;
+}
+
