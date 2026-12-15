@@ -166,14 +166,29 @@ h1, h2, p { margin: 0; }
 .march-back p { white-space: nowrap; }
 .project-poster-one .poster-back img { object-position: center 86%; }
 
-/* Кто студент: 3 × 2 на десктопе */
+/* Кто студент: на десктопе обложки соприкасаются без цветных разделителей. */
 .project-student .flip-front { background: #EB438C; color: #fff; }
 .student-back {
-  display: grid; grid-template-columns: repeat(3, 302px);
-  grid-template-rows: repeat(2, 151px); gap: 2px; padding: 0; background: #EB438C;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  background: #EB438C;
 }
-.student-back a { display: block; width: 302px; height: 151px; overflow: hidden; }
-.student-back img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.student-back a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.student-back img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .student-cover { position: relative; overflow: hidden; cursor: pointer; }
 .student-cover span {
   position: absolute; bottom: 12px; z-index: 1;
@@ -530,5 +545,96 @@ h1, h2, p { margin: 0; }
       transform: rotate(-90deg) scale(0.5714286);
     }
 
+  }
+}
+
+/* =========================================
+   ДОГОВОР — НОВАЯ КАРТОЧКА
+   ========================================= */
+
+/* Полная ширина 910px, песочный фон, тёмный текст. */
+.project-document {
+  grid-column: 1 / -1;
+  color: #141414;
+}
+
+.project-document .flip-front,
+.project-document .flip-back {
+  background-color: #EAD58D;
+  color: #141414;
+}
+
+/* На десктопе: 358px информация + 552px превью = 910px. */
+.project-document .document-back {
+  display: flex;
+  gap: 0;
+}
+
+.project-document .document-back-info {
+  display: flex;
+  flex: 0 0 358px;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 40px;
+}
+
+.project-document .document-back-info h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Tiny5', monospace;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.project-document .document-back-info p {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.project-document .document-back > img {
+  display: block;
+  flex: 0 0 552px;
+  width: 552px;
+  height: 304px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* На телефоне — существующий аккордеон. */
+@media (max-width: 767px), (pointer: coarse) {
+  .projects > .project-document .document-back {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .projects > .project-document .document-back-info {
+    order: 1;
+    flex: none;
+    width: 100%;
+    padding: 0;
+  }
+
+  .projects > .project-document .document-back-info h2 {
+    display: none;
+  }
+
+  .projects > .project-document .document-back-info p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .projects > .project-document .document-back > img {
+    order: 0;
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 552 / 304;
+    object-fit: cover;
+    object-position: center;
   }
 }
