@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вёрстка сложного документа — Сергей Быстров</title>
+  <meta name="description" content="Учебный проект Сергея Быстрова: исправление ошибок и опечаток в договоре и макет веб-страницы с его текстом.">
+  <link rel="canonical" href="https://sbystrovdesign.ru/document/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Вёрстка сложного документа — Сергей Быстров">
+  <meta property="og:description" content="Учебная работа: найти и исправить ошибки и опечатки в договоре и разработать макет веб-страницы.">
+  <meta property="og:url" content="https://sbystrovdesign.ru/document/">
+  <meta property="og:image" content="https://sbystrovdesign.ru/assets/images/document-preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #393EED; color: #fff; font-family: 'TikTok Sans', sans-serif; }
+    .case { width: min(910px, calc(100% - 40px)); margin: 0 auto; padding: 60px 0 80px; }
+    .case-header { position: relative; }
+    .back-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+      width: 290px; min-height: 57px; padding: 8px 18px;
+      background: #fff; color: #000; text-decoration: none;
+      font: 400 32px/1 'Tiny5', monospace; text-transform: uppercase;
+      transition: background-color .15s ease, transform .12s ease;
+    }
+    .back-link::before {
+      content: ''; display: block; flex: 0 0 auto; width: 12px; height: 21px;
+      background: currentColor;
+      -webkit-mask: url('../assets/images/arrow-small.svg') center / contain no-repeat;
+      mask: url('../assets/images/arrow-small.svg') center / contain no-repeat;
+      transform: rotate(180deg);
+    }
+    .back-link:hover, .back-link:focus-visible { background: #EC3F39; }
+    .back-link:active { transform: translate(2px, 2px); }
+    h1 { margin: 56px 0 16px; font-size: 46px; line-height: 1.15; font-weight: 700; }
+    .intro { max-width: 750px; margin: 0; font-size: 20px; font-weight: 400; line-height: 1.3; }
+    .viewer-controls {
+      position: absolute; top: 8px; right: 0;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; white-space: nowrap;
+    }
+    .viewer-controls button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; border: 1px solid rgba(255,255,255,.8); border-radius: 0;
+      padding: 6px 12px; font: inherit; color: #fff; background: transparent;
+      cursor: pointer;
+    }
+    .viewer-controls button[aria-pressed='true'] { background: #fff; color: #000; }
+    .viewer-controls .scale-label { margin-right: 4px; }
+    .back-link:focus-visible, .viewer-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .document-viewport { width: 100%; margin-top: 24px; overflow-x: auto; overscroll-behavior-x: contain; background: #fff; }
+    .document-sheet { width: 100%; margin: 0 auto; }
+    .document-sheet img { display: block; width: 100%; height: auto; margin: 0; }
+    .document-viewport.actual-size .document-sheet { width: 1000px; max-width: none; }
+    .zoom-help { display: none; margin: 8px 0 0; color: #fff; font-size: 12px; line-height: 1.35; }
+    .document-viewport.actual-size + .zoom-help { display: block; }
+    .case-footer { margin-top: 48px; }
+    @media (max-width: 700px) {
+      .case { padding: 24px 0 40px; }
+      .back-link { width: auto; min-height: 40px; padding: 6px 16px; gap: 10px; font-size: 20px; }
+      .back-link::before { width: 8px; height: 14px; }
+      h1 { margin: 44px 0 12px; font-size: clamp(29px, 6vw, 42px); line-height: 1.12; }
+      .intro { font-size: clamp(14px, 3.8vw, 18px); }
+      .viewer-controls { position: static; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px; }
+      .viewer-controls .scale-label { display: none; }
+      .document-viewport { margin-top: 10px; }
+      .case-footer { margin-top: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .back-link { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="case">
+    <header class="case-header">
+      <a class="back-link" href="../">В портфолио</a>
+      <h1>Вёрстка сложного документа</h1>
+      <p class="intro">Задача: найти и исправить ошибки и опечатки в договоре и разработать макет веб-страницы с его текстом.</p>
+      <div class="viewer-controls" role="group" aria-label="Масштаб просмотра договора">
+        <span class="scale-label">Масштаб:</span>
+        <button id="fit-button" type="button" aria-pressed="true">По ширине</button>
+        <button id="actual-button" type="button" aria-pressed="false">100%</button>
+      </div>
+    </header>
+
+    <main class="document-viewport" id="document-viewport" aria-label="Макет договора">
+      <div class="document-sheet">
+        <img src="../assets/images/document-part-01.webp" alt="Договор, часть 1 из 8" width="1000" height="2282" fetchpriority="high" decoding="async">
+        <img src="../assets/images/document-part-02.webp" alt="Продолжение договора, часть 2 из 8" width="1000" height="2283" loading="lazy" decoding="async">
+        <img src="../assets/images/document-part-03.webp" alt="Продолжение договора, часть 3 из 8" width="1000" height="2282" loading="lazy" decoding="async">
+        <img src="../assets/images/document-part-04.webp" alt="Продолжение договора, часть 4 из 8" width="1000" height="2283" loading="lazy" decoding="async">
+        <img src="../assets/images/document-part-05.webp" alt="Продолжение договора, часть 5 из 8" width="1000" height="2283" loading="lazy" decoding="async">
+        <img src="../assets/images/document-part-06.webp" alt="Продолжение договора, часть 6 из 8" width="1000" height="2282" loading="lazy" decoding="async">
+        <img src="../assets/images/document-part-07.webp" alt="Продолжение договора, часть 7 из 8" width="1000" height="2283" loading="lazy" decoding="async">
+        <img src="../assets/images/document-part-08.webp" alt="Продолжение договора, часть 8 из 8" width="1000" height="2283" loading="lazy" decoding="async">
+      </div>
+    </main>
+    <p class="zoom-help">В масштабе 100% документ можно перемещать влево и вправо.</p>
+    <footer class="case-footer"><a class="back-link" href="../">В портфолио</a></footer>
+  </div>
+  <script>
+    const viewer = document.getElementById('document-viewport');
+    const fitButton = document.getElementById('fit-button');
+    const actualButton = document.getElementById('actual-button');
+    function switchScale(actual) {
+      viewer.classList.toggle('actual-size', actual);
+      fitButton.setAttribute('aria-pressed', String(!actual));
+      actualButton.setAttribute('aria-pressed', String(actual));
+      if (!actual) viewer.scrollLeft = 0;
+    }
+    fitButton.addEventListener('click', () => switchScale(false));
+    actualButton.addEventListener('click', () => switchScale(true));
+  </script>
+</body>
+</html>
